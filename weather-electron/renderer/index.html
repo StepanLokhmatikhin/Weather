@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather</title>
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        img-src 'self' data:;
+        connect-src 'self';
+        style-src 'self' 'unsafe-inline';
+        script-src 'self';
+      "
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="title">Погода</h1>
+
+        <div class="controls">
+          <input id="cityInput" class="input" placeholder="Введите город" value="Москва" />
+          <button id="btn" class="button">Показать</button>
+        </div>
+
+        <div id="hint" class="hint">Какой город проверим? Введите название и нажмите <b>Показать</b> </div>
+        <div id="error" class="error hidden"></div>
+      </header>
+
+      <section id="card" class="card hidden">
+        <div class="cardTop">
+          <div>
+            <div class="cityLine">
+              <span id="cityName" class="city"></span><span id="country" class="country"></span>
+            </div>
+            <div id="desc" class="desc"></div>
+          </div>
+        </div>
+
+        <div class="tempRow">
+          <div id="temp" class="temp"></div>
+          <div id="feels" class="feels"></div>
+        </div>
+
+        <div class="grid">
+          <div class="stat">
+            <div class="statLabel">Влажность</div>
+            <div id="humidity" class="statValue"></div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Ветер</div>
+            <div id="wind" class="statValue"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
